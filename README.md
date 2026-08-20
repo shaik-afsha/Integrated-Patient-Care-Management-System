@@ -1,4 +1,3 @@
-````markdown
 # 🩺 PCMS-HS
 
 ## Patient Care Management System - Healthcare Services
@@ -342,5 +341,4 @@ streamlit run app.py
 * Expanded multilingual voice support
 * Telemedicine and video consultation
 
-```
-```
+
