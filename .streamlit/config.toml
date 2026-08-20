@@ -1,0 +1,13 @@
+# PCMS-HS Streamlit configuration.
+#
+# maxUploadSize caps how large a single uploaded file (medicine photo,
+# prescription, medical report) can be, in megabytes. Streamlit's own
+# default is 200MB with NO limit set here — far larger than any real
+# phone photo or scanned report needs to be, and a real risk on the
+# ~4GB-RAM, CPU-only target this project explicitly states: a very large
+# image sent straight into PIL + PaddleOCR's preprocessing/upscaling step
+# (see services/ocr_service.py's _preprocess_for_ocr) could use a lot of
+# memory and take a long time on a box that small. 15MB comfortably
+# covers even a high-resolution phone photo or a multi-page scanned PDF.
+[server]
+maxUploadSize = 15

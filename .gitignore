@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+ipcms_env/
+*.egg-info/
+.streamlit/secrets.toml
+.DS_Store

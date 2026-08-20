@@ -1,0 +1,46 @@
+# ---- Web app ----
+streamlit
+plotly
+pandas
+
+# ---- Database (MySQL) ----
+SQLAlchemy
+PyMySQL
+bcrypt
+python-dotenv
+
+# ---- PDF generation ----
+reportlab
+
+# ---- Pharmacy photos / medical report processing (Milestone 3) ----
+Pillow
+pypdf
+pytesseract
+
+# ---- Chatbot file upload + OCR (Milestone 4) ----
+# CPU-only — no GPU/CUDA required. paddlepaddle is PaddleOCR's own inference
+# engine dependency; installing paddleocr alone does NOT pull it in reliably
+# on every platform, so it's listed explicitly.
+paddlepaddle
+paddleocr
+numpy
+pypdfium2
+
+# ---- LLM chatbot (Groq via LangChain) ----
+langchain
+langchain-core
+langchain-groq
+groq
+
+# ---- RAG / health-knowledge semantic search (ai/vectorstore.py, ai/embeddings.py) ----
+# Genuinely used by the chatbot's search_health_info tool — was previously
+# missing from this file entirely (real gap found in a dependency audit:
+# both are imported in ai/embeddings.py and ai/vectorstore.py but neither
+# was declared here, so `pip install -r requirements.txt` alone would
+# silently leave RAG unavailable rather than actually installing a fully
+# working app). Both are still checked for availability at runtime and
+# degrade gracefully if missing (see ai/vectorstore.py's docstring), so
+# this isn't a hard crash either way — but they should be installed for
+# the app to work as designed.
+chromadb
+sentence-transformers
